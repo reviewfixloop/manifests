@@ -2,14 +2,14 @@
 
 The [Reviewer Protocol](https://github.com/reviewfixloop/reviewer-protocol) manifests ReviewFixLoop maintains. Each vendor manifest launches the vendor's own CLI, unmodified, as the user installed and configured it; ReviewFixLoop ships no vendor executable and takes no part in how the CLI signs in. `rfl-agent` launches ReviewFixLoop's own agent, which reads the API key of the provider its model names from that provider's variable.
 
-| Manifest                                    | Launch                                            |
-| ------------------------------------------- | ------------------------------------------------- |
-| [`claude-code`](official/claude-code.jsonc) | `claude --print --output-format stream-json`      |
-| [`codex`](official/codex.jsonc)             | `codex exec --json`                               |
-| [`antigravity`](official/antigravity.jsonc) | the Antigravity ACP server (`agy_acp_server.par`) |
-| [`copilot`](official/copilot.jsonc)         | `copilot --prompt … --output-format json`         |
-| [`opencode`](official/opencode.jsonc)       | `opencode acp` (OpenCode V2)                      |
-| [`rfl-agent`](official/rfl-agent.jsonc)     | the agent the ReviewFixLoop CLI embeds (ACP)      |
+| Manifest                                    | Launch                                                                 |
+| ------------------------------------------- | ---------------------------------------------------------------------- |
+| [`claude-code`](official/claude-code.jsonc) | `claude --print --output-format stream-json`                           |
+| [`codex`](official/codex.jsonc)             | `codex exec --json`                                                    |
+| [`antigravity`](official/antigravity.jsonc) | [Antigravity CLI](https://antigravity.google/docs/cli/acp) (`agy acp`) |
+| [`copilot`](official/copilot.jsonc)         | `copilot --prompt … --output-format json`                              |
+| [`opencode`](official/opencode.jsonc)       | `opencode acp` (OpenCode V2)                                           |
+| [`rfl-agent`](official/rfl-agent.jsonc)     | the agent the ReviewFixLoop CLI embeds (ACP)                           |
 
 Every manifest launches both reviewers and resolvers. The `opencode` manifest supports OpenCode V2 only.
 
