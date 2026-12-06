@@ -22,4 +22,9 @@
     { "pattern": "(?i)overloaded|unavailable", "kind": "overloaded" },
     { "pattern": "(?i)is not recognized|invalid model", "kind": "model_not_found" },
   ],
+  // In a sandbox the harness signs in only with the Google login saved under ~/.gemini, when the
+  // host opens it.
+  "sandbox": {
+    "domains": ["cloudcode-pa.googleapis.com", "daily-cloudcode-pa.googleapis.com"],
+  },
 }
