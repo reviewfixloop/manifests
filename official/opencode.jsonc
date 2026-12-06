@@ -41,4 +41,10 @@
       "kind": "model_not_found",
     },
   ],
+  // OpenCode signs in with the provider credentials its own configuration and `opencode auth`
+  // keep, which the host opens in a sandbox; the hosts of a provider other than OpenCode's own
+  // are the user's to allow. models.dev serves its model catalog.
+  "sandbox": {
+    "domains": ["opencode.ai", "models.dev"],
+  },
 }
