@@ -92,7 +92,8 @@
   ],
   // In a sandbox the harness signs in with a token from the user's environment, or with the login
   // saved in ~/.copilot when the host opens it. GH_TOKEN and GITHUB_TOKEN, which the CLI also
-  // reads, stay out: they would hand the sandbox the user's GitHub credentials.
+  // reads, stay out: they would hand the sandbox the user's GitHub credentials. GitHub's own API,
+  // which the CLI also calls, is among the hosts every sandbox reaches, so it is not listed here.
   "sandbox": {
     "signInEnv": ["COPILOT_GITHUB_TOKEN"],
     "domains": [
@@ -100,7 +101,6 @@
       "api.individual.githubcopilot.com",
       "api.business.githubcopilot.com",
       "api.enterprise.githubcopilot.com",
-      "api.github.com",
     ],
   },
 }
