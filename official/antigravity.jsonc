@@ -11,6 +11,7 @@
     "type": "acp",
     "args": ["acp"],
     "native": false,
+    "usageComplete": true,
   },
   "failures": [
     {

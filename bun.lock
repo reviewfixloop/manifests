@@ -12,7 +12,7 @@
         "oxfmt": "0.73.0",
         "oxlint": "1.88.0",
         "oxlint-tsgolint": "7.0.2004",
-        "reviewer-protocol": "^1.0.0",
+        "reviewer-protocol": "^1.1.0",
         "semantic-release": "25.0.9",
         "typescript": "7.0.2",
       },
@@ -541,7 +541,7 @@
 
     "resolve-from": ["resolve-from@5.0.0", "", {}, "sha512-qYg9KP24dD5qka9J47d0aVky0N+b4fTU89LN9iDnjB5waksiC49rvMB0PrUJQGoTmH50XPiqOvAjDfaijGxYZw=="],
 
-    "reviewer-protocol": ["reviewer-protocol@1.0.0", "", { "dependencies": { "jsonc-parser": "3.3.1", "re2js": "2.8.7", "zod": "4.6.7" } }, "sha512-55i9g2scvVZGKQP5q6LsO8dG3W5PMVT8dkH3ELoug1w/ms1gXjSBtZ2c7p0Lif9afEbLuASXJgOqK8az1gbqVQ=="],
+    "reviewer-protocol": ["reviewer-protocol@1.1.1", "", { "dependencies": { "jsonc-parser": "3.3.1", "re2js": "2.8.7", "zod": "4.6.7" } }, "sha512-iq3D84d4xoo9OBuCqYUbs3Fc9wC1oMln/GQ3xBwReuyHx+sTQoS+ve6OtrFaI7gxkQUjmk6z/2FstebRWfB/GA=="],
 
     "safe-buffer": ["safe-buffer@5.1.2", "", {}, "sha512-Gd2UZBJDkXlY7GbJxfsE8/nvKkUEU1G38c1siN6QP6a9PT9MmHB8GnpscSmMJSoF8LOIrt8ud/wPtojys4G6+g=="],
 
