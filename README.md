@@ -1,5 +1,11 @@
 # Official manifests
 
+[![npm version](https://img.shields.io/npm/v/@reviewfixloop/manifests.svg)](https://www.npmjs.com/package/@reviewfixloop/manifests)
+[![license](https://img.shields.io/npm/l/@reviewfixloop/manifests.svg)](https://www.npmjs.com/package/@reviewfixloop/manifests)
+[![Test](https://github.com/reviewfixloop/manifests/actions/workflows/test.yml/badge.svg)](https://github.com/reviewfixloop/manifests/actions/workflows/test.yml)
+[![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
+[![wbfy](https://img.shields.io/badge/wbfy-22.10.0-1e90ff.svg)](https://github.com/WillBooster/shared/tree/main/packages/wbfy)
+
 The [Reviewer Protocol](https://github.com/reviewfixloop/reviewer-protocol) manifests ReviewFixLoop maintains. Each vendor manifest launches the vendor's own CLI, unmodified, as the user installed and configured it; ReviewFixLoop ships no vendor executable and takes no part in how the CLI signs in. `rfl-agent` launches ReviewFixLoop's own agent, which reads the API key of the provider its model names from that provider's variable.
 
 | Manifest                                    | Launch                                                                 |
@@ -42,7 +48,7 @@ The recordings do not cover: visible reasoning (`thought`), every other failure 
 
 ## Checks, registration, and publishing
 
-`bun run lint`, `bun run typecheck`, `bun run build`, and `bun test` lint and typecheck the repository, build `dist/`, validate every manifest against the schema of the `reviewer-protocol` package, and map the recordings. On `main`, `.github/workflows/publish.yml` runs those checks, registers every `official/*.jsonc` manifest with the ReviewFixLoop service using its GitHub Actions OIDC token (proving that it runs for this repository's `main` branch so the service fetches each manifest at that commit itself), and only then runs `semantic-release` to publish `@reviewfixloop/manifests` to npm (with `publish_unregistered_schema_major` on `workflow_dispatch` for bootstrapping a breaking `MANIFEST_SCHEMA_VERSION` major before the service deploys it, followed by a normal `workflow_dispatch` run afterward to register). Runs whose reviewers use a registered manifest count on the public leaderboard.
+`bun run lint`, `bun run typecheck`, `bun run build`, and `bun test` lint and typecheck the repository, build `dist/`, validate every manifest against the schema of the `reviewer-protocol` package, and map the recordings. On `main`, `.github/workflows/release.yml` runs those checks, registers every `official/*.jsonc` manifest with the ReviewFixLoop service using its GitHub Actions OIDC token (proving that it runs for this repository's `main` branch so the service fetches each manifest at that commit itself), and only then runs `semantic-release` to publish `@reviewfixloop/manifests` to npm (with `publish_unregistered_schema_major` on `workflow_dispatch` for bootstrapping a breaking `MANIFEST_SCHEMA_VERSION` major before the service deploys it, followed by a normal `workflow_dispatch` run afterward to register). Runs whose reviewers use a registered manifest count on the public leaderboard.
 
 To connect a harness of your own, publish its manifest from your repository with `review-fix-loop manifest publish github:<owner>/<repo>/<path>@<sha>`; it is registered under your GitHub owner name and needs no change here.
 

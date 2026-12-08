@@ -1,4 +1,4 @@
-name: Publish
+name: Release
 on:
   push:
     branches:
@@ -21,7 +21,7 @@ concurrency:
 env:
   SERVICE_URL: https://reviewfixloop.com
 jobs:
-  publish:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
