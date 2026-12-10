@@ -15,6 +15,7 @@ The [Reviewer Protocol](https://github.com/reviewfixloop/reviewer-protocol) mani
 | [`antigravity`](official/antigravity.jsonc) | [Antigravity CLI](https://antigravity.google/docs/cli/acp) (`agy acp`) |
 | [`copilot`](official/copilot.jsonc)         | `copilot --prompt … --output-format json`                              |
 | [`opencode`](official/opencode.jsonc)       | `opencode acp` (OpenCode V2)                                           |
+| [`pi`](official/pi.jsonc)                   | `pi --mode json`                                                       |
 | [`rfl-agent`](official/rfl-agent.jsonc)     | the agent the ReviewFixLoop CLI embeds (ACP)                           |
 
 Every manifest launches both reviewers and resolvers. The `opencode` manifest supports OpenCode V2 only.
@@ -31,20 +32,20 @@ import { OFFICIAL_MANIFEST_TEXTS } from '@reviewfixloop/manifests';
 
 `fixtures/<manifest id>/<name>.<n>.jsonl` is the recorded standard output of the n-th process of a real session, `<name>.<n>.stderr.txt` what it wrote to standard error (absent when nothing), `<name>.<n>.usage.json` the usage file it wrote (required when the manifest declares `usageFile` and the process reported a completed turn), and `<name>.events.json` the events the session must map to. The test suite maps every recording with the current manifest and compares.
 
-- Record a session with `bun scripts/record.ts <manifest id> --cwd <dir> --prompt <text> --out <file.jsonl>` (add `--session <id>` to continue one). Remove what is personal before committing a recording: paths, account details, and the lists of installed tools and skills.
+- Record a session with `bun scripts/record.ts <manifest id> --cwd <dir> --prompt <text> --out <file.jsonl>` (add `--session <id>` to continue one). Remove what is personal before committing a recording: paths, account details, and the lists of installed tools and skills (for `pi`, the system message's `sections`, which hold the context files and skills it loaded).
 - After changing a manifest, regenerate the expectations with `bun scripts/fixtures.ts` and review the diff: it is what the change does to recorded sessions.
 
 ### What the recordings cover
 
 A rule, a map entry, a default or a pattern is verified only when a recording reaches it. The recordings are:
 
-- `review`: a completed turn that runs a command, and a second turn that continues the session, for `claude-code`, `codex` and `copilot`;
-- `unknown-model`: a turn that fails on a model that does not exist, for `claude-code`, `codex` and `copilot`;
+- `review`: a completed turn that runs a command, and a second turn that continues the session, for `claude-code`, `codex`, `copilot` and `pi`;
+- `unknown-model`: a turn that fails on a model that does not exist, for `claude-code`, `codex`, `copilot` and `pi`;
 - `unsupported-effort`: a turn refused because the selected model does not support reasoning effort, for `copilot`. Its mapping expectation covers only the session event: the refusal is on stderr, so the runner classifies it after process exit. That classification and message were checked with the real Copilot CLI 1.0.112 through the runner host, not by the recording's mapping test;
 - `prompt-too-long`: a turn that fails on an oversized prompt, for `claude-code`;
 - `usage-limit`: a turn refused because the plan's weekly limit was reached, for `claude-code`.
 
-The recordings do not cover: visible reasoning (`thought`), every other failure (the remaining status-map entries, defaults and `failures` patterns), and the ACP manifests (`antigravity` and `opencode`), which have no output mapping. `rfl-agent` also speaks ACP; the CLI's tests run it against a fake provider instead.
+The recordings do not cover: visible reasoning (`thought`), every other failure (the remaining status-map entries, defaults and `failures` patterns), `pi`'s compaction and automatic retries, and the ACP manifests (`antigravity` and `opencode`), which have no output mapping. `rfl-agent` also speaks ACP; the CLI's tests run it against a fake provider instead.
 
 ## Checks, registration, and publishing
 
