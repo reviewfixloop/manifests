@@ -136,6 +136,10 @@
   // host opens in a sandbox, or with a provider's key from the environment the user passes in; the
   // hosts of the providers are the user's to allow. pi.dev serves Pi's model catalog.
   "sandbox": {
+    // A sandbox writes only the job's own directories and Pi's agent directory, while Pi's
+    // `sessionDir` setting can keep sessions anywhere: a sandboxed job keeps them in its scratch,
+    // where every process of the job finds the session it continues.
+    "setEnv": { "PI_CODING_AGENT_SESSION_DIR": "{{scratchDir}}/pi-sessions" },
     "domains": ["pi.dev"],
   },
 }
