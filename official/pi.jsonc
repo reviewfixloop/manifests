@@ -94,19 +94,20 @@
         "match": { "/type": "auto_retry_start" },
         "emit": { "type": "log", "level": "warn", "text": { "from": "/errorMessage" } },
       },
-      // A run Pi does not retry ends the turn. An error ends the run, so the run's failed message
-      // is its last one, and its rule, after this one, decides the turn.
-      {
-        "match": { "/type": "agent_end", "/willRetry": false },
-        "emit": { "type": "turn_end", "status": "completed" },
-      },
+      // A run Pi does not retry ends the turn, which the run's last assistant message decides: each
+      // of them maps to a turn end, and the host keeps the last. An earlier message can have stopped
+      // on the output limit, which Pi recovers from by failing its tool calls and asking again.
       {
         "match": { "/type": "agent_end", "/willRetry": false },
         "each": "/messages",
-        "itemMatch": { "/role": "assistant", "/stopReason": ["error", "aborted", "length"] },
+        "itemMatch": { "/role": "assistant" },
         "emit": {
           "type": "turn_end",
-          "status": "failed",
+          "status": {
+            "fromItem": "/stopReason",
+            "map": { "stop": "completed", "toolUse": "completed" },
+            "default": "failed",
+          },
           "stopReason": { "fromItem": "/stopReason" },
           "failureMessage": { "fromItem": "/errorMessage" },
           "failureKind": { "fromItem": "/stopReason", "map": { "length": "max_output" } },

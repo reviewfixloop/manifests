@@ -74,6 +74,19 @@
     },
     {
       "type": "turn_end",
+      "stopReason": "toolUse",
+      "usageComplete": true,
+      "status": "completed"
+    },
+    {
+      "type": "turn_end",
+      "stopReason": "toolUse",
+      "usageComplete": true,
+      "status": "completed"
+    },
+    {
+      "type": "turn_end",
+      "stopReason": "stop",
       "usageComplete": true,
       "status": "completed"
     }
@@ -129,6 +142,13 @@
     },
     {
       "type": "turn_end",
+      "stopReason": "toolUse",
+      "usageComplete": true,
+      "status": "completed"
+    },
+    {
+      "type": "turn_end",
+      "stopReason": "stop",
       "usageComplete": true,
       "status": "completed"
     }

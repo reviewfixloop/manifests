@@ -21,11 +21,6 @@
     },
     {
       "type": "turn_end",
-      "usageComplete": true,
-      "status": "completed"
-    },
-    {
-      "type": "turn_end",
       "stopReason": "error",
       "usageComplete": true,
       "status": "failed",
