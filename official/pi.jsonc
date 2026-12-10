@@ -71,9 +71,12 @@
           "costUsd": { "from": "/message/usage/cost/total" },
         },
       },
+      // Summarizing the session when its context fills is a model call of its own. Pi starts it
+      // after the run's `agent_end`, then asks again when the context overflowed: the progress
+      // tells the host that Pi went on working after the turn end that event mapped to.
+      { "match": { "/type": "compaction_start" }, "emit": { "type": "progress", "kind": "model_call" } },
       {
-        // Summarizing the session when its context fills is a model call of its own. A compaction
-        // that failed or was aborted has no result, and its usage stays unreported.
+        // A compaction that failed or was aborted has no result, and its usage stays unreported.
         "match": { "/type": "compaction_end" },
         "emit": {
           "type": "usage",
@@ -96,7 +99,9 @@
       },
       // A run Pi does not retry ends the turn, which the run's last assistant message decides: each
       // of them maps to a turn end, and the host keeps the last. An earlier message can have stopped
-      // on the output limit, which Pi recovers from by failing its tool calls and asking again.
+      // on the output limit, which Pi recovers from by failing its tool calls and asking again. A
+      // run that overflowed the context ends too, and the run Pi starts after compacting it ends
+      // the turn again.
       {
         "match": { "/type": "agent_end", "/willRetry": false },
         "each": "/messages",
