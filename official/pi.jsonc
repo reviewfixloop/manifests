@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "id": "pi",
+  "display": {
+    "name": "Pi",
+    "homepage": "https://pi.dev",
+  },
+  "command": "pi",
+  "version": { "args": ["--version"], "pattern": "(\\d+\\.\\d+\\.\\d+)" },
+  // No default model: Pi runs the models of the providers the user signed in to. `--thinking`
+  // takes these levels and clamps them to what the selected model supports.
+  "models": {
+    "efforts": ["off", "minimal", "low", "medium", "high", "xhigh", "max"],
+  },
+  "transport": {
+    "type": "jsonl",
+    // `--approve` trusts the checkout's own Pi configuration and skills, as the user does in their
+    // repository: JSON mode cannot ask, and a checkout's path never has a saved decision. The
+    // prompt arrives on standard input, which Pi takes as the first message.
+    "args": [
+      "--mode",
+      "json",
+      "--approve",
+      { "when": "model", "args": ["--model", "{{model}}"] },
+      { "when": "effort", "args": ["--thinking", "{{effort}}"] },
+    ],
+    // `--session-id` opens the session in the working directory and never asks, unlike `--session`,
+    // which asks on standard input before forking a session another directory holds.
+    "resumeArgs": [
+      "--mode",
+      "json",
+      "--approve",
+      "--session-id",
+      "{{sessionId}}",
+      { "when": "model", "args": ["--model", "{{model}}"] },
+      { "when": "effort", "args": ["--thinking", "{{effort}}"] },
+    ],
+    "stdin": "{{prompt}}",
+    // Each assistant message carries the usage of its own model call; `input` excludes cache reads
+    // and writes, and `output` includes reasoning.
+    "usage": { "mode": "delta" },
+    "events": [
+      // The session header comes first, also in a process that continues the session.
+      { "match": { "/type": "session" }, "emit": { "type": "session", "id": { "from": "/id" } } },
+      {
+        "match": { "/type": "message_start", "/message/role": "assistant" },
+        "emit": { "type": "progress", "kind": "model_call" },
+      },
+      {
+        "match": { "/type": "message_end", "/message/role": "assistant" },
+        "each": "/message/content",
+        "itemMatch": { "/type": "text" },
+        "emit": { "type": "progress", "kind": "message", "text": { "fromItem": "/text" } },
+      },
+      {
+        "match": { "/type": "message_end", "/message/role": "assistant" },
+        "each": "/message/content",
+        "itemMatch": { "/type": "thinking" },
+        "emit": { "type": "progress", "kind": "thought", "text": { "fromItem": "/thinking" } },
+      },
+      {
+        "match": { "/type": "message_end", "/message/role": "assistant" },
+        "emit": {
+          "type": "usage",
+          "model": { "from": "/message/model" },
+          "input": { "from": "/message/usage/input" },
+          "output": { "from": "/message/usage/output" },
+          "cacheRead": { "from": "/message/usage/cacheRead" },
+          "cacheWrite": { "from": "/message/usage/cacheWrite" },
+          "reasoning": { "from": "/message/usage/reasoning" },
+          "costUsd": { "from": "/message/usage/cost/total" },
+        },
+      },
+      {
+        // Summarizing the session when its context fills is a model call of its own. A compaction
+        // that failed or was aborted has no result, and its usage stays unreported.
+        "match": { "/type": "compaction_end" },
+        "emit": {
+          "type": "usage",
+          "input": { "from": "/result/usage/input" },
+          "output": { "from": "/result/usage/output" },
+          "cacheRead": { "from": "/result/usage/cacheRead" },
+          "cacheWrite": { "from": "/result/usage/cacheWrite" },
+          "reasoning": { "from": "/result/usage/reasoning" },
+          "costUsd": { "from": "/result/usage/cost/total" },
+        },
+      },
+      {
+        "match": { "/type": "tool_execution_start" },
+        "emit": { "type": "progress", "kind": "tool_start", "text": { "from": "/toolName" } },
+      },
+      { "match": { "/type": "tool_execution_end" }, "emit": { "type": "progress", "kind": "tool_end" } },
+      {
+        "match": { "/type": "auto_retry_start" },
+        "emit": { "type": "log", "level": "warn", "text": { "from": "/errorMessage" } },
+      },
+      // A run Pi does not retry ends the turn. An error ends the run, so the run's failed message
+      // is its last one, and its rule, after this one, decides the turn.
+      {
+        "match": { "/type": "agent_end", "/willRetry": false },
+        "emit": { "type": "turn_end", "status": "completed" },
+      },
+      {
+        "match": { "/type": "agent_end", "/willRetry": false },
+        "each": "/messages",
+        "itemMatch": { "/role": "assistant", "/stopReason": ["error", "aborted", "length"] },
+        "emit": {
+          "type": "turn_end",
+          "status": "failed",
+          "stopReason": { "fromItem": "/stopReason" },
+          "failureMessage": { "fromItem": "/errorMessage" },
+          "failureKind": { "fromItem": "/stopReason", "map": { "length": "max_output" } },
+        },
+      },
+    ],
+  },
+  "failures": [
+    {
+      "pattern": "(?i)no api key|not logged in|/login|unauthorized|invalid api key|authentication",
+      "kind": "authentication",
+    },
+    { "pattern": "(?i)usage limit|quota|insufficient|billing|credit balance", "kind": "quota" },
+    { "pattern": "(?i)rate limit|too many requests", "kind": "rate_limit" },
+    { "pattern": "(?i)overloaded", "kind": "overloaded" },
+    { "pattern": "(?i)context (window|length)|prompt is too long|too many tokens", "kind": "context_overflow" },
+    // Not Pi's own warning that a model is missing from its catalog: it then sends the id as given.
+    { "pattern": "(?i)model (is )?not supported|model[_ ]not[_ ]found|unknown model", "kind": "model_not_found" },
+  ],
+  // Pi signs in with the keys and logins its own configuration keeps (`~/.pi/agent`), which the
+  // host opens in a sandbox, or with a provider's key from the environment the user passes in; the
+  // hosts of the providers are the user's to allow. pi.dev serves Pi's model catalog.
+  "sandbox": {
+    "domains": ["pi.dev"],
+  },
+}

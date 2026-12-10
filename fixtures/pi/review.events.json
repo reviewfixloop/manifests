@@ -1,0 +1,136 @@
+[
+  [
+    {
+      "type": "session",
+      "id": "01a260dc-be5c-73f0-9ce6-c816fd30543d"
+    },
+    {
+      "type": "progress",
+      "kind": "model_call"
+    },
+    {
+      "type": "usage",
+      "key": "report-1",
+      "model": "gpt-6.1-terra",
+      "input": 8359,
+      "output": 24,
+      "cacheRead": 0,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "costUsd": 0.008479
+    },
+    {
+      "type": "progress",
+      "kind": "tool_start",
+      "text": "bash"
+    },
+    {
+      "type": "progress",
+      "kind": "tool_end"
+    },
+    {
+      "type": "progress",
+      "kind": "model_call"
+    },
+    {
+      "type": "usage",
+      "key": "report-2",
+      "model": "gpt-6.1-terra",
+      "input": 283,
+      "output": 26,
+      "cacheRead": 8192,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "costUsd": 0.0008225999999999999
+    },
+    {
+      "type": "progress",
+      "kind": "tool_start",
+      "text": "read"
+    },
+    {
+      "type": "progress",
+      "kind": "tool_end"
+    },
+    {
+      "type": "progress",
+      "kind": "model_call"
+    },
+    {
+      "type": "progress",
+      "kind": "message",
+      "text": "`add` is incorrect: it subtracts `b` from `a` instead of adding them."
+    },
+    {
+      "type": "usage",
+      "key": "report-3",
+      "model": "gpt-6.1-terra",
+      "input": 210,
+      "output": 25,
+      "cacheRead": 8320,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "costUsd": 0.000751
+    },
+    {
+      "type": "turn_end",
+      "usageComplete": true,
+      "status": "completed"
+    }
+  ],
+  [
+    {
+      "type": "session",
+      "id": "01a260dc-be5c-73f0-9ce6-c816fd30543d"
+    },
+    {
+      "type": "progress",
+      "kind": "model_call"
+    },
+    {
+      "type": "usage",
+      "key": "report-4",
+      "model": "gpt-6.1-terra",
+      "input": 256,
+      "output": 37,
+      "cacheRead": 8320,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "costUsd": 0.000857
+    },
+    {
+      "type": "progress",
+      "kind": "tool_start",
+      "text": "edit"
+    },
+    {
+      "type": "progress",
+      "kind": "tool_end"
+    },
+    {
+      "type": "progress",
+      "kind": "model_call"
+    },
+    {
+      "type": "progress",
+      "kind": "message",
+      "text": "Updated `add.ts` so `add` returns the sum of its arguments."
+    },
+    {
+      "type": "usage",
+      "key": "report-5",
+      "model": "gpt-6.1-terra",
+      "input": 186,
+      "output": 20,
+      "cacheRead": 8448,
+      "cacheWrite": 0,
+      "reasoning": 0,
+      "costUsd": 0.0007084000000000001
+    },
+    {
+      "type": "turn_end",
+      "usageComplete": true,
+      "status": "completed"
+    }
+  ]
+]
