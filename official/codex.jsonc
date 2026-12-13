@@ -106,8 +106,9 @@
       "kind": "model_not_found",
     },
   ],
-  // In a sandbox the harness has no ~/.codex, so no ChatGPT sign-in: it signs in with an API key
-  // from the user's environment.
+  // ReviewFixLoop's sandbox opens Codex's own configuration even with CODEX_API_KEY set.
+  // Without that variable, Codex can use a saved login. On Linux this requires auth.json
+  // in the Codex home directory because the sandbox cannot access the Linux keyring.
   "sandbox": {
     "signInEnv": ["CODEX_API_KEY"],
     "domains": ["api.openai.com"],
