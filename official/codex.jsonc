@@ -106,8 +106,8 @@
       "kind": "model_not_found",
     },
   ],
-  // Without CODEX_API_KEY, the sandbox opens Codex's own configuration
-  // so Codex can use a saved login.
+  // The sandbox opens Codex's own configuration even when CODEX_API_KEY is set.
+  // Without that variable, Codex can use a saved login.
   "sandbox": {
     "signInEnv": ["CODEX_API_KEY"],
     "domains": ["api.openai.com"],

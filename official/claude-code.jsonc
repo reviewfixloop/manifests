@@ -132,8 +132,8 @@
     { "pattern": "(?i)prompt is too long|context (window|length)", "kind": "context_overflow" },
     { "pattern": "(?i)issue with the selected model|model_not_found", "kind": "model_not_found" },
   ],
-  // With neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY set, the sandbox
-  // opens Claude Code's own configuration so it can use a saved login.
+  // The sandbox opens Claude Code's own configuration even with a token or key.
+  // Without CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY, Claude Code can use a saved login.
   // A separate temporary directory keeps concurrent Claude Code processes apart.
   "sandbox": {
     "signInEnv": ["CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY"],
