@@ -106,8 +106,8 @@
       "kind": "model_not_found",
     },
   ],
-  // In a sandbox the harness has no ~/.codex, so no ChatGPT sign-in: it signs in with an API key
-  // from the user's environment.
+  // Without CODEX_API_KEY, the sandbox opens Codex's own configuration
+  // so Codex can use a saved login.
   "sandbox": {
     "signInEnv": ["CODEX_API_KEY"],
     "domains": ["api.openai.com"],
